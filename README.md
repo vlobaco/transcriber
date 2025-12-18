@@ -1,5 +1,11 @@
 # File Text Extraction API
 
+[![Python](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.104.1-009688.svg)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
+[![CUDA](https://img.shields.io/badge/CUDA-12.6-green.svg)](https://developer.nvidia.com/cuda-toolkit)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 API REST construida con FastAPI para extraer texto de diferentes tipos de archivos: PDF, Word, PowerPoint y Audio.
 
 ## Características
