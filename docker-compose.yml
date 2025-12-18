@@ -1,0 +1,45 @@
+services:
+  transcriber-api:
+    build: .
+    container_name: transcriber-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Volumen para cachear modelos de Whisper
+      - whisper-models:/models
+    environment:
+      # Configurar el tamaño del modelo Whisper
+      # Opciones: tiny, base, small, medium, large-v2, large-v3
+      # Para GPU de 24GB se recomienda large-v3 o large-v2
+      # Para CPU se recomienda tiny, base o small
+      - WHISPER_MODEL_SIZE=large-v3
+
+      # Idioma para transcripción (dejar vacío para auto-detección)
+      # Opciones: es, en, fr, de, etc.
+      - WHISPER_LANGUAGE=
+
+    # Configuración para usar GPU (comentar esta sección si no tienes GPU)
+    # El servicio detectará automáticamente si hay GPU y usará CPU como fallback
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+    # Limitar memoria RAM si es necesario
+    mem_limit: 16g
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  whisper-models:
+    driver: local

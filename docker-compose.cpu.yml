@@ -1,0 +1,34 @@
+services:
+  transcriber-api:
+    build: .
+    container_name: transcriber-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Volumen para cachear modelos de Whisper
+      - whisper-models:/models
+    environment:
+      # Configurar el tamaño del modelo Whisper
+      # Para CPU se recomienda usar modelos más pequeños: tiny, base, o small
+      # Modelos grandes (medium, large) serán muy lentos en CPU
+      - WHISPER_MODEL_SIZE=base
+
+      # Idioma para transcripción (dejar vacío para auto-detección)
+      # Opciones: es, en, fr, de, etc.
+      - WHISPER_LANGUAGE=
+
+    # Limitar memoria RAM si es necesario
+    mem_limit: 8g
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  whisper-models:
+    driver: local
